@@ -37,5 +37,28 @@ export default class SlotsController {
     }
   };
 
-  public bookSlots = async (req: Request, res: Response): Promise<any> => {};
+  public bookSlots = async (req: Request, res: Response): Promise<any> => {
+    try {
+      const { slotId, uid } = req.body;
+      const slot = await prisma.slots.update({
+        where: { slotId },
+        data: { isBooked: true },
+      });
+      const bookDetails = await prisma.booking.create({
+        data: {
+          slotId,
+          uid,
+        },
+      });
+      return res.status(200).json({
+        message: "Sucess",
+      });
+    } catch (e) {
+      console.error(e);
+      res.status(500).send({
+        success: false,
+        message: e.toString(),
+      });
+    }
+  };
 }

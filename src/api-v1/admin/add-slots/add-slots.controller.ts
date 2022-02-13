@@ -25,4 +25,44 @@ export default class AddSlotsController {
       });
     }
   };
+
+  public addSlots = async (req: Request, res: Response): Promise<any> => {
+    try {
+      const { sectionId, date, startTime, endTime } = req.body;
+      const fromDateTime = date + " " + startTime;
+      const toDateTime = date + " " + endTime;
+      const fromTime = new Date(fromDateTime);
+      const toTime = new Date(toDateTime);
+      const slots = await prisma.slots.create({
+        data: {
+          sectionId,
+          date,
+          fromTime,
+          toTime,
+        },
+      });
+      // const formatdDate = new Date(slots.fromTime);
+      // console.log(
+      //   formatdDate.getFullYear +
+      //     "-" +
+      //     formatdDate.getMonth +
+      //     "-" +
+      //     formatdDate.getDate +
+      //     " " +
+      //     formatdDate.getHours +
+      //     ":" +
+      //     formatdDate.getMinutes
+      // );
+      return res.status(200).json({
+        message: "Sucess",
+        slots,
+      });
+    } catch (e) {
+      console.error(e);
+      res.status(500).send({
+        success: false,
+        message: e.toString(),
+      });
+    }
+  };
 }

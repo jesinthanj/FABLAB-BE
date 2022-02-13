@@ -5,6 +5,6 @@ const showSections: Router = Router();
 const controller = new Controller();
 
 // Retrieve all Users
-showSections.get("/", controller.getSections);
+showSections.route("/").get(controller.getSections).post(controller.addSlots);
 
 export default showSections;

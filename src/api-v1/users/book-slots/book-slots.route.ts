@@ -1,5 +1,5 @@
 import { Router } from "express";
-import Controller from "./bookSlots.controller";
+import Controller from "./book-slots.controller";
 
 const slots: Router = Router();
 const controller = new Controller();

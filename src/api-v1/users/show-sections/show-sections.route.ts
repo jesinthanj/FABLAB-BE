@@ -1,5 +1,5 @@
 import { Router } from "express";
-import Controller from "./showSections.controller";
+import Controller from "./show-sections.controller";
 
 const showSections: Router = Router();
 const controller = new Controller();

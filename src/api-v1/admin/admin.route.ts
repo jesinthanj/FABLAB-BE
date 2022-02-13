@@ -1,5 +1,5 @@
 import { Router } from "express";
-import showSections from "./main-page/main-page.route";
+import showSections from "./add-slots/add-slots.route";
 
 const admin: Router = Router();
 

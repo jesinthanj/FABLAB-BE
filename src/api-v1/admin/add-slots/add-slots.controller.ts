@@ -4,7 +4,7 @@ import { PrismaClient, Prisma } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export default class MainPageController {
+export default class AddSlotsController {
   public getSections = async (req: Request, res: Response): Promise<any> => {
     try {
       const sections = await prisma.sections.findMany({

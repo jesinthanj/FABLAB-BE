@@ -4,7 +4,7 @@ import { PrismaClient, Prisma } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export default class SlotsController {
+export default class MyBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
       const uid: any = req.query.uid;

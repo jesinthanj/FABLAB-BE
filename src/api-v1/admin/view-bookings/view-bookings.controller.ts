@@ -63,6 +63,7 @@ export default class ViewBookingsController {
               toTime: true,
               booking: {
                 select: {
+                  bookingId: true,
                   users: {
                     select: {
                       name: true,
@@ -77,6 +78,27 @@ export default class ViewBookingsController {
       return res.status(200).json({
         message: "Sucess",
         data: slots,
+      });
+    } catch (e) {
+      console.error(e);
+      res.status(500).send({
+        success: false,
+        message: e.toString(),
+      });
+    }
+  };
+
+  public deleteBooking = async (req: Request, res: Response): Promise<any> => {
+    try {
+      const { bookingId } = req.body;
+      const deletedSlot = await prisma.booking.delete({
+        where: {
+          bookingId: bookingId,
+        },
+      });
+      return res.status(200).json({
+        message: "Sucess",
+        data: deletedSlot,
       });
     } catch (e) {
       console.error(e);

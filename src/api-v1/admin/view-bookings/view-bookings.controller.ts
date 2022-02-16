@@ -31,7 +31,52 @@ export default class ViewBookingsController {
       });
       return res.status(200).json({
         message: "Sucess",
-        slots,
+        data: slots,
+      });
+    } catch (e) {
+      console.error(e);
+      res.status(500).send({
+        success: false,
+        message: e.toString(),
+      });
+    }
+  };
+
+  public getBookingById = async (req: Request, res: Response): Promise<any> => {
+    try {
+      const { sectionId, date } = req.body;
+      const slots = await prisma.sections.findMany({
+        where: {
+          sectionId: sectionId,
+        },
+        select: {
+          sectionName: true,
+          price: true,
+          slots: {
+            where: {
+              date: date,
+              isBooked: true,
+            },
+            select: {
+              date: true,
+              fromTime: true,
+              toTime: true,
+              booking: {
+                select: {
+                  users: {
+                    select: {
+                      name: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+      return res.status(200).json({
+        message: "Sucess",
+        data: slots,
       });
     } catch (e) {
       console.error(e);

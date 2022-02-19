@@ -96,6 +96,15 @@ export default class ViewBookingsController {
           bookingId: bookingId,
         },
       });
+      const slotId = deletedSlot.slotId;
+      const slot = await prisma.slots.update({
+        where: {
+          slotId: slotId,
+        },
+        data: {
+          isBooked: false,
+        },
+      });
       return res.status(200).json({
         message: "Sucess",
         data: deletedSlot,

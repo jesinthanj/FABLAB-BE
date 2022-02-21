@@ -54,7 +54,7 @@ export default class AddSlotsController {
       //     formatdDate.getMinutes
       // );
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         slots,
       });
     } catch (e) {

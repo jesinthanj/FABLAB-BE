@@ -17,12 +17,13 @@ model users {
   department     String?   @db.VarChar(80)
   designation    String?   @db.VarChar(50)
   email          String    @db.VarChar(100)
-  isInternal     Boolean?  @default(true)
+  isInternal     Boolean?  @default(false)
+  isAdmin        Boolean?  @default(false)
   name           String?   @db.VarChar(50)
-  password       String    @db.VarChar(255)
   registerNumber String?   @db.VarChar(20)
   resetPassword  String?   @db.VarChar(150)
   year           Int?
+  password       String    @db.VarChar(255)
   booking        booking[]
 }
 

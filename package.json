@@ -23,6 +23,7 @@
   "homepage": "https://github.com/fabianferno/express-typescript-boilerplate#readme",
   "dependencies": {
     "@prisma/client": "3.8.1",
+    "bcrypt": "5.0.1",
     "body-parser": "^1.18.3",
     "cors": "^2.8.5",
     "dotenv": "^10.0.0",

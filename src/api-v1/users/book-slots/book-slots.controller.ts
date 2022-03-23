@@ -7,32 +7,11 @@ export default class SlotsController {
   public getSlots = async (req: Request, res: Response): Promise<any> => {
     try {
       const { sectionId } = req.body;
-      const slots = await prisma.slots.findFirst({
+      const slots = await prisma.slots.findMany({
         where: { sectionId, isBooked: false },
         select: {
+          slotId: true,
           date: true,
-        },
-        distinct: ["date"],
-      });
-      return res.status(200).json({
-        message: "Success",
-        slots,
-      });
-    } catch (e) {
-      console.error(e);
-      res.status(500).send({
-        success: false,
-        message: e.toString(),
-      });
-    }
-  };
-
-  public getTime = async (req: Request, res: Response): Promise<any> => {
-    try {
-      const { date } = req.body;
-      const slots = await prisma.slots.findFirst({
-        where: { date },
-        select: {
           fromTime: true,
           toTime: true,
         },

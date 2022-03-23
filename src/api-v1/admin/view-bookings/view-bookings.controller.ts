@@ -14,7 +14,6 @@ export default class ViewBookingsController {
           slotId: true,
           slots: {
             select: {
-              slotId: true,
               fromTime: true,
               toTime: true,
               sectionId: true,
@@ -23,7 +22,7 @@ export default class ViewBookingsController {
           },
           users: {
             select: {
-              email: true,
+              name: true,
               registerNumber: true,
             },
           },

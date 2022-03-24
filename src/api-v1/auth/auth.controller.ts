@@ -82,7 +82,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
             try {
                 let isMatch = await compare(password, user.password)
                 if (isMatch) {
-                    let payload = { uid: user.uid, email: user.email, username: user.name }
+                    let payload = { uid: user.uid, email: user.email, isAdmin: user.isAdmin }
                     let token = accessToken(payload, process.env.JWT_SECRET || "secret")
                     res.json({
                         status: true,

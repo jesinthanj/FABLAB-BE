@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
+import * as moment from "moment";
 
 const prisma = new PrismaClient();
 
@@ -7,7 +8,7 @@ export default class SlotsController {
   public getSlots = async (req: Request, res: Response): Promise<any> => {
     try {
       const { sectionId } = req.body;
-      const slots = await prisma.slots.findMany({
+      let slots = await prisma.slots.findMany({
         where: { sectionId, isBooked: false },
         select: {
           slotId: true,
@@ -16,9 +17,18 @@ export default class SlotsController {
           toTime: true,
         },
       });
+      let correctedTimings = slots.map((slot) => {
+        let fromTime = moment(slot.fromTime).format("hh:mm a");
+        let toTime = moment(slot.toTime).format("hh:mm a");
+        return {
+          ...slot,
+          fromTime,
+          toTime,
+        };
+      })
       return res.status(200).json({
         message: "Success",
-        slots,
+        slots: correctedTimings,
       });
     } catch (e) {
       console.error(e);

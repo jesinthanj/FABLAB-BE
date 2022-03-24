@@ -8,12 +8,12 @@ const prisma = new PrismaClient();
 export default class ViewBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
-      let today = moment().format('YYYY-MM-DD');
+      let today = moment().format("YYYY-MM-DD");
       const slots = await prisma.booking.findMany({
         where: {
           slots: {
-            date: today
-          }
+            date: today,
+          },
         },
         select: {
           bookingId: true,
@@ -40,11 +40,26 @@ export default class ViewBookingsController {
         let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
         let toTime = moment(slot.slots.toTime).format("hh:mm a");
         return {
-          ...slot,
-          fromTime,
-          toTime
-        }
-      })
+          bookingId: slot.bookingId,
+          uid: slot.uid,
+          slotId: slot.slotId,
+          slots: {
+            select: {
+              slotId: slot.slots.slotId,
+              fromTime: fromTime,
+              toTime: toTime,
+              sectionId: slot.slots.sectionId,
+              sections: slot.slots.sections,
+            },
+          },
+          users: {
+            select: {
+              name: slot.users.name,
+              registerNumber: slot.users.registerNumber,
+            },
+          },
+        };
+      });
       return res.status(200).json({
         message: "Success",
         data: correctedFormatSlots,

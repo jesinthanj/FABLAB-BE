@@ -8,6 +8,7 @@ export default class SlotsController {
   public getSlots = async (req: Request, res: Response): Promise<any> => {
     try {
       const { sectionId } = req.body;
+      console.log(Number(sectionId));
       let slots = await prisma.slots.findMany({
         where: { sectionId, isBooked: false },
         select: {
@@ -17,6 +18,7 @@ export default class SlotsController {
           toTime: true,
         },
       });
+
       let correctedTimings = slots.map((slot) => {
         let fromTime = moment(slot.fromTime).format("hh:mm a");
         let toTime = moment(slot.toTime).format("hh:mm a");
@@ -25,7 +27,7 @@ export default class SlotsController {
           fromTime,
           toTime,
         };
-      })
+      });
       return res.status(200).json({
         message: "Success",
         slots: correctedTimings,
@@ -41,7 +43,8 @@ export default class SlotsController {
 
   public bookSlots = async (req: Request, res: Response): Promise<any> => {
     try {
-      const { slotId, uid } = req.body;
+      const { slotId } = req.body;
+      const uid = "cl13nm52g0004sce56ecoyh87";
       const slot = await prisma.slots.update({
         where: { slotId },
         data: { isBooked: true },
@@ -49,7 +52,7 @@ export default class SlotsController {
       const bookDetails = await prisma.booking.create({
         data: {
           slotId,
-          uid,
+          uid: uid,
         },
       });
       return res.status(200).json({

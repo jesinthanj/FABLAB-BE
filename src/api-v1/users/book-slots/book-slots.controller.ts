@@ -7,7 +7,7 @@ const prisma = new PrismaClient();
 export default class SlotsController {
   public getSlots = async (req: Request, res: Response): Promise<any> => {
     try {
-      const { sectionId } = req.body;
+      const { sectionId }: any = req.query.sectionId;
       console.log(Number(sectionId));
       let slots = await prisma.slots.findMany({
         where: { sectionId, isBooked: false },

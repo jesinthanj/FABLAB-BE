@@ -24,7 +24,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
             try {
                 let hashedPassword = await hash(password, 10)
                 try {
-                    const isInternal = email.includes("@lic et.ac.in")
+                    const isInternal = email.includes("@licet.ac.in")
                     const user = await prisma.users.create({
                         data: {
                             email,
@@ -83,9 +83,10 @@ export const login = async (req: Request, res: Response): Promise<void> => {
                 let isMatch = await compare(password, user.password)
                 if (isMatch) {
                     let payload = { uid: user.uid, email: user.email, isAdmin: user.isAdmin }
-                    let token = accessToken(payload, process.env.JWT_SECRET || "secret")
+                    let token = accessToken(payload, process.env.JWT_AUTH_SECRET)
                     res.json({
                         status: true,
+                        isAdmin: user.isAdmin,
                         token,
                     })
                 } else {
@@ -141,6 +142,14 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
         if (user) {
             try {
                 const otp = generateOTP()
+                await prisma.users.update({
+                    where: {
+                        email
+                    },
+                    data: {
+                        passwordOtp: otp,
+                    }
+                })
                 sendMail(email, otp)
                 res.json({
                     status: true,

@@ -1,9 +1,11 @@
 import { Router } from "express"
 import { register, login, sendOtp, verifyOtp, updatePassword, checkUser } from "./auth.controller"
+import { validateUser } from "../../middlewares/validate"
 
 const auth: Router = Router()
 
-auth.get("/", checkUser)
+
+auth.get("/", validateUser, checkUser)
 auth.post("/register", register)
 auth.post("/login", login)
 auth.post("/forgot-password-otp", sendOtp)

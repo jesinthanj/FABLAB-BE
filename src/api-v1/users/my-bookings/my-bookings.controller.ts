@@ -1,6 +1,7 @@
 //import * as bcrypt from 'bcrypt';
 import { Request, Response } from "express";
 import { PrismaClient, Prisma } from "@prisma/client";
+import * as moment from "moment"
 
 const prisma = new PrismaClient();
 
@@ -24,9 +25,18 @@ export default class MyBookingsController {
           },
         },
       });
+      const correctedFormatSlots = slots.map((slot) => {
+        let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
+        let toTime = moment(slot.slots.toTime).format("hh:mm a");
+        return {
+          ...slot,
+          fromTime,
+          toTime
+        }
+      })
       return res.status(200).json({
         message: "Sucess",
-        slots,
+        slots: correctedFormatSlots,
       });
     } catch (e) {
       console.error(e);

@@ -1,4 +1,4 @@
-import { Request, Response } from "express"
+import { NextFunction, Request, Response } from "express"
 import { PrismaClient } from '@prisma/client'
 import { hash, compare } from "bcrypt";
 import { accessToken } from "../../helpers/signJWT"
@@ -112,6 +112,21 @@ export const login = async (req: Request, res: Response): Promise<void> => {
             status: false,
             message: "Please provide all the required fields"
         })
+    }
+}
+
+export const checkUser = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        res.json({
+            success: true,
+            user: res.locals.user
+        })
+    }
+    catch (err) {
+        return res.status(500).json({
+            success: false,
+            message: err.toString(),
+        });
     }
 }
 

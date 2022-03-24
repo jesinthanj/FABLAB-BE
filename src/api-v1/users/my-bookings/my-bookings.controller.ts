@@ -32,10 +32,21 @@ export default class MyBookingsController {
         let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
         let toTime = moment(slot.slots.toTime).format("hh:mm a");
         return {
-          ...slot,
-          date,
-          fromTime,
-          toTime,
+          bookingId: slot.bookingId,
+          slotId: slot.slotId,
+          slots: {
+            slotId: slot.slots.slotId,
+            fromTime: fromTime,
+            toTime: toTime,
+            date: date,
+            sectionId: slot.slots.sectionId,
+            sections: {
+              sectionId: slot.slots.sections.sectionId,
+              sectionName: slot.slots.sections.sectionName,
+              price: slot.slots.sections.price,
+            },
+            isBooked: slot.slots.isBooked,
+          },
         };
       });
       return res.status(200).json({

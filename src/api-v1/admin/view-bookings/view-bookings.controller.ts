@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 export default class ViewBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
-      let today = moment().format("YYYY-MM-DD");
+      let today = "2022-03-25";
       const slots = await prisma.booking.findMany({
         where: {
           slots: {
@@ -22,10 +22,18 @@ export default class ViewBookingsController {
           slots: {
             select: {
               slotId: true,
+              date: true,
               fromTime: true,
               toTime: true,
+              isBooked: true,
               sectionId: true,
-              sections: true,
+              sections: {
+                select: {
+                  sectionId: true,
+                  sectionName: true,
+                  price: true,
+                },
+              },
             },
           },
           users: {
@@ -37,6 +45,7 @@ export default class ViewBookingsController {
         },
       });
       const correctedFormatSlots = slots.map((slot) => {
+        let date = moment(slot.slots.date).format("DD-MM-YYYY");
         let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
         let toTime = moment(slot.slots.toTime).format("hh:mm a");
         return {
@@ -48,8 +57,16 @@ export default class ViewBookingsController {
               slotId: slot.slots.slotId,
               fromTime: fromTime,
               toTime: toTime,
+              date: date,
               sectionId: slot.slots.sectionId,
-              sections: slot.slots.sections,
+              isBooked: slot.slots.isBooked,
+              sections: {
+                select: {
+                  sectionId: slot.slots.sections.sectionId,
+                  sectionName: slot.slots.sections.sectionName,
+                  price: slot.slots.sections.price,
+                },
+              },
             },
           },
           users: {
@@ -107,6 +124,17 @@ export default class ViewBookingsController {
           },
         },
       });
+      // const correctedFormatSlots = slots.map((slot) => {
+      //   let date = moment(slot.slots.date).format("DD-MM-YYYY");
+      //   let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
+      //   let toTime = moment(slot.slots.toTime).format("hh:mm a");
+      //   return {
+      //     ...slot,
+      //     date,
+      //     fromTime,
+      //     toTime,
+      //   };
+      // });
       return res.status(200).json({
         message: "Success",
         data: slots,

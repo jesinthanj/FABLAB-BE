@@ -17,6 +17,7 @@ export default class MyBookingsController {
           slots: {
             select: {
               slotId: true,
+              date: true,
               fromTime: true,
               toTime: true,
               sectionId: true,
@@ -27,6 +28,7 @@ export default class MyBookingsController {
         },
       });
       const correctedFormatSlots = slots.map((slot) => {
+        let date = moment(slot.slots.date).format("DD-MM-YYYY");
         let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
         let toTime = moment(slot.slots.toTime).format("hh:mm a");
         return {
@@ -36,6 +38,7 @@ export default class MyBookingsController {
             slotId: slot.slots.slotId,
             fromTime: fromTime,
             toTime: toTime,
+            date: date,
             sectionId: slot.slots.sectionId,
             sections: {
               sectionId: slot.slots.sections.sectionId,

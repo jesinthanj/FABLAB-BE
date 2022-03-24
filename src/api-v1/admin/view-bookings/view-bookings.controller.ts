@@ -14,6 +14,7 @@ export default class ViewBookingsController {
           slotId: true,
           slots: {
             select: {
+              slotId: true,
               fromTime: true,
               toTime: true,
               sectionId: true,
@@ -29,7 +30,7 @@ export default class ViewBookingsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         data: slots,
       });
     } catch (e) {
@@ -66,6 +67,7 @@ export default class ViewBookingsController {
                   users: {
                     select: {
                       name: true,
+                      registerNumber: true,
                     },
                   },
                 },
@@ -75,7 +77,7 @@ export default class ViewBookingsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         data: slots,
       });
     } catch (e) {
@@ -105,7 +107,7 @@ export default class ViewBookingsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         data: deletedSlot,
       });
     } catch (e) {

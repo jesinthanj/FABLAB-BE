@@ -50,7 +50,7 @@ export default class MyBookingsController {
         };
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         slots: correctedFormatSlots,
       });
     } catch (e) {
@@ -71,7 +71,7 @@ export default class MyBookingsController {
         },
       });
       const slotId = deletedSlot.slotId;
-      const slot = await prisma.slots.update({
+      const slots = await prisma.slots.update({
         where: {
           slotId: slotId,
         },
@@ -80,8 +80,9 @@ export default class MyBookingsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         data: deletedSlot,
+        slot: slots,
       });
     } catch (e) {
       console.error(e);

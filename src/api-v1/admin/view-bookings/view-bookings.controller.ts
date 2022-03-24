@@ -9,7 +9,7 @@ export default class ViewBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
       let today = new Date();
-      let formattedDate = moment(today).format("YYYY-MM-DD")
+      let formattedDate = moment(today).format("YYYY-MM-DD");
       const slots = await prisma.booking.findMany({
         where: {
           slots: {
@@ -54,27 +54,21 @@ export default class ViewBookingsController {
           uid: slot.uid,
           slotId: slot.slotId,
           slots: {
-            select: {
-              slotId: slot.slots.slotId,
-              fromTime: fromTime,
-              toTime: toTime,
-              date: date,
-              sectionId: slot.slots.sectionId,
-              isBooked: slot.slots.isBooked,
-              sections: {
-                select: {
-                  sectionId: slot.slots.sections.sectionId,
-                  sectionName: slot.slots.sections.sectionName,
-                  price: slot.slots.sections.price,
-                },
-              },
+            slotId: slot.slots.slotId,
+            fromTime: fromTime,
+            toTime: toTime,
+            date: date,
+            sectionId: slot.slots.sectionId,
+            isBooked: slot.slots.isBooked,
+            sections: {
+              sectionId: slot.slots.sections.sectionId,
+              sectionName: slot.slots.sections.sectionName,
+              price: slot.slots.sections.price,
             },
           },
           users: {
-            select: {
-              name: slot.users.name,
-              registerNumber: slot.users.registerNumber,
-            },
+            name: slot.users.name,
+            registerNumber: slot.users.registerNumber,
           },
         };
       });

@@ -36,9 +36,18 @@ export default class ViewBookingsController {
           },
         },
       });
+      const correctedFormatSlots = slots.map((slot) => {
+        let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
+        let toTime = moment(slot.slots.toTime).format("hh:mm a");
+        return {
+          ...slot,
+          fromTime,
+          toTime
+        }
+      })
       return res.status(200).json({
         message: "Success",
-        data: slots,
+        data: correctedFormatSlots,
       });
     } catch (e) {
       console.error(e);

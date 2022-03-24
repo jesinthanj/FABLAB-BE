@@ -1,13 +1,20 @@
 //import * as bcrypt from 'bcrypt';
 import { Request, Response } from "express";
 import { PrismaClient, Prisma } from "@prisma/client";
+import * as moment from "moment";
 
 const prisma = new PrismaClient();
 
 export default class ViewBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
+      let today = moment().format('YYYY-MM-DD');
       const slots = await prisma.booking.findMany({
+        where: {
+          slots: {
+            date: today
+          }
+        },
         select: {
           bookingId: true,
           uid: true,

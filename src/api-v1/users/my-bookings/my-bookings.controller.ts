@@ -20,6 +20,7 @@ export default class MyBookingsController {
               toTime: true,
               sectionId: true,
               sections: true,
+              isBooked: true,
             },
           },
         },

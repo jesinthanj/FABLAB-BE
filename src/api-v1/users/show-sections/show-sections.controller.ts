@@ -1,6 +1,6 @@
 //import * as bcrypt from 'bcrypt';
 import { Request, Response } from "express";
-import { PrismaClient, Prisma } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
@@ -15,7 +15,7 @@ export default class ShowSectionsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         sections,
       });
     } catch (e) {

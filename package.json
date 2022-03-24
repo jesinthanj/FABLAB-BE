@@ -22,7 +22,8 @@
   },
   "homepage": "https://github.com/fabianferno/express-typescript-boilerplate#readme",
   "dependencies": {
-    "@prisma/client": "3.9.2",
+    "@prisma/client": "3.8.1",
+    "bcrypt": "5.0.1",
     "body-parser": "^1.18.3",
     "cors": "^2.8.5",
     "dotenv": "^10.0.0",
@@ -31,8 +32,10 @@
     "helmet": "^4.6.0",
     "http-status": "^1.2.0",
     "jwks-rsa": "^2.0.5",
+    "moment": "2.29.1",
     "morgan": "^1.10.0",
-    "nocache": "^3.0.1"
+    "nocache": "^3.0.1",
+    "nodemailer": "6.7.3"
   },
   "devDependencies": {
     "@types/dotenv": "^4.0.3",

@@ -1,6 +1,6 @@
-//import * as bcrypt from 'bcrypt';
 import { Request, Response } from "express";
-import { PrismaClient, Prisma } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
+import * as moment from "moment";
 
 const prisma = new PrismaClient();
 
@@ -8,25 +8,27 @@ export default class SlotsController {
   public getSlots = async (req: Request, res: Response): Promise<any> => {
     try {
       const { sectionId } = req.body;
-      const slots = await prisma.sections.findFirst({
-        where: { sectionId },
+      let slots = await prisma.slots.findMany({
+        where: { sectionId, isBooked: false },
         select: {
-          sectionId: true,
-          sectionName: true,
-          slots: {
-            where: { isBooked: false },
-            select: {
-              slotId: true,
-              date: true,
-              fromTime: true,
-              toTime: true,
-            },
-          },
+          slotId: true,
+          date: true,
+          fromTime: true,
+          toTime: true,
         },
       });
+      let correctedTimings = slots.map((slot) => {
+        let fromTime = moment(slot.fromTime).format("hh:mm a");
+        let toTime = moment(slot.toTime).format("hh:mm a");
+        return {
+          ...slot,
+          fromTime,
+          toTime,
+        };
+      })
       return res.status(200).json({
-        message: "Sucess",
-        slots,
+        message: "Success",
+        slots: correctedTimings,
       });
     } catch (e) {
       console.error(e);
@@ -51,7 +53,7 @@ export default class SlotsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
       });
     } catch (e) {
       console.error(e);

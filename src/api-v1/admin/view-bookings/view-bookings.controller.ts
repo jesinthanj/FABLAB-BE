@@ -8,11 +8,12 @@ const prisma = new PrismaClient();
 export default class ViewBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
-      let today = "2022-03-25";
+      let today = new Date();
+      let formattedDate = moment(today).format("YYYY-MM-DD")
       const slots = await prisma.booking.findMany({
         where: {
           slots: {
-            date: today,
+            date: formattedDate,
           },
         },
         select: {

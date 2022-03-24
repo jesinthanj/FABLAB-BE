@@ -1,6 +1,5 @@
-//import * as bcrypt from 'bcrypt';
 import { Request, Response } from "express";
-import { PrismaClient, Prisma } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
@@ -29,33 +28,37 @@ export default class AddSlotsController {
   public addSlots = async (req: Request, res: Response): Promise<any> => {
     try {
       const { sectionId, date, startTime, endTime } = req.body;
-      const fromDateTime = date + " " + startTime;
-      const toDateTime = date + " " + endTime;
-      const fromTime = new Date(fromDateTime);
-      const toTime = new Date(toDateTime);
+      const formatedDate = new Date(date).toISOString().slice(0, 10);
+      const fromTime = new Date(startTime);
+      const toTime = new Date(endTime);
+
+      const getFromTime =
+        fromTime.getHours() +
+        ":" +
+        fromTime.getMinutes() +
+        ":" +
+        fromTime.getSeconds();
+      const getToTime =
+        toTime.getHours() +
+        ":" +
+        toTime.getMinutes() +
+        ":" +
+        toTime.getSeconds();
+
+      const formatedFromTime = new Date(formatedDate + " " + getFromTime);
+      const formatedToTime = new Date(formatedDate + " " + getToTime);
+
       const slots = await prisma.slots.create({
         data: {
           sectionId,
-          date,
-          fromTime,
-          toTime,
+          date: formatedDate,
+          fromTime: formatedFromTime,
+          toTime: formatedToTime,
         },
       });
-      // const formatdDate = new Date(slots.fromTime);
-      // console.log(
-      //   formatdDate.getFullYear +
-      //     "-" +
-      //     formatdDate.getMonth +
-      //     "-" +
-      //     formatdDate.getDate +
-      //     " " +
-      //     formatdDate.getHours +
-      //     ":" +
-      //     formatdDate.getMinutes
-      // );
       return res.status(200).json({
         message: "Success",
-        slots,
+        data: slots,
       });
     } catch (e) {
       console.error(e);

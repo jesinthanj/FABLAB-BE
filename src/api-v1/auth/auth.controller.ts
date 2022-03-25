@@ -160,7 +160,7 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
     if (user) {
       try {
         const otp = generateOTP();
-        await prisma.users.update({
+        await prisma.users.updateMany({
           where: {
             email,
           },
@@ -257,7 +257,7 @@ export const updatePassword = async (
       try {
         let hashedPassword = await hash(password, 10);
         try {
-          const user = await prisma.users.update({
+          const user = await prisma.users.updateMany({
             where: {
               email,
             },

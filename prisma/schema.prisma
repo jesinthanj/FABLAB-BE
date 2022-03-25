@@ -26,8 +26,6 @@ model users {
   year           Int?
   password       String    @db.VarChar(255)
   booking        booking[]
-
-  @@unique([email])
 }
 
 model booking {
@@ -42,6 +40,7 @@ model sections {
   sectionId   Int     @id @default(autoincrement())
   sectionName String  @db.VarChar(100)
   price       Int
+  imageUrl    String? @db.VarChar(255)
   slots       slots[]
 }
 

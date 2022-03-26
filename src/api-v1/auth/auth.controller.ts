@@ -20,7 +20,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     department,
     designation,
     registerNumber,
-    year,
+    batch,
   } = req.body;
   if (email && name && password) {
     let user = await prisma.users.findFirst({
@@ -51,7 +51,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
               department,
               designation,
               registerNumber,
-              year,
+              batch,
               isInternal: isInternal,
             },
           });

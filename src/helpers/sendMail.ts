@@ -13,8 +13,8 @@ export const sendMail = (receiver: string, text: string): void => {
     var mailOptions = {
         from: "Team Fablab",
         to: receiver,
-        subject: "OTP For Account Recovery",
-        text: `Your OTP is ${text}`,
+        subject: "Team Fablab",
+        text: text,
     };
 
     transporter.sendMail(mailOptions, function (error, info) {

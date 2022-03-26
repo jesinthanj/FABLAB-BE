@@ -70,6 +70,25 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     }
 }
 
+export const verifyUser = async (req: Request, res: Response): Promise<void> => {
+    const { email, otp } = req.body
+    if (otp) {
+        try {
+            sendMail(email, `Your OTP is ${otp}`)
+        } catch (err) {
+            res.json({
+                status: false,
+                message: "Error while comparing password"
+            })
+        }
+    } else {
+        res.json({
+            status: false,
+            message: "Please provide all the required fields"
+        })
+    }
+}
+
 export const login = async (req: Request, res: Response): Promise<void> => {
     const { email, password } = req.body
     if (email && password) {
@@ -150,7 +169,7 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
                         passwordOtp: otp,
                     }
                 })
-                sendMail(email, otp)
+                sendMail(email, `Your OTP is ${otp}`)
                 res.json({
                     status: true,
                     message: "OTP sent successfully"

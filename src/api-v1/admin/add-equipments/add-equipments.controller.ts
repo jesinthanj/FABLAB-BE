@@ -11,11 +11,11 @@ export default class AddEquipmentsController {
       const section = await prisma.sections.create({
         data: {
           sectionName: equipment,
-          price: price,
+          price: Number(price),
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         section,
       });
     } catch (e) {

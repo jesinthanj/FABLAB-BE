@@ -44,7 +44,7 @@ export default class SlotsController {
   public bookSlots = async (req: Request, res: Response): Promise<any> => {
     try {
       const { slotId } = req.body;
-      const uid = "cl13nm52g0004sce56ecoyh87";
+      const uid = res.locals.user.uid;
       const slot = await prisma.slots.update({
         where: { slotId },
         data: { isBooked: true },

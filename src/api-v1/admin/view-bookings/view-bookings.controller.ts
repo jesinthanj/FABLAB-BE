@@ -88,6 +88,7 @@ export default class ViewBookingsController {
   public getBookingById = async (req: Request, res: Response): Promise<any> => {
     try {
       const { sectionId, date } = req.body;
+      let formattedDate = moment(date).format("YYYY-MM-DD");
       const slots = await prisma.sections.findMany({
         where: {
           sectionId: sectionId,
@@ -97,10 +98,11 @@ export default class ViewBookingsController {
           price: true,
           slots: {
             where: {
-              date: date,
+              date: formattedDate,
               isBooked: true,
             },
             select: {
+              slotId: true,
               date: true,
               fromTime: true,
               toTime: true,
@@ -119,20 +121,33 @@ export default class ViewBookingsController {
           },
         },
       });
-      // const correctedFormatSlots = slots.map((slot) => {
-      //   let date = moment(slot.slots.date).format("DD-MM-YYYY");
-      //   let fromTime = moment(slot.slots.fromTime).format("hh:mm a");
-      //   let toTime = moment(slot.slots.toTime).format("hh:mm a");
-      //   return {
-      //     ...slot,
-      //     date,
-      //     fromTime,
-      //     toTime,
-      //   };
-      // });
+
+      const correctedFormatSlots = slots.map((slot) => {
+        let date = moment(slot.slots[0].date).format("DD-MM-YYYY");
+        let fromTime = moment(slot.slots[0].fromTime).format("hh:mm a");
+        let toTime = moment(slot.slots[0].toTime).format("hh:mm a");
+        return {
+          sectionName: slot.sectionName,
+          price: slot.price,
+          slots: {
+            slotId: slot.slots[0].slotId,
+            fromTime: fromTime,
+            toTime: toTime,
+            date: date,
+            booking: {
+              bookingId: slot.slots[0].booking[0].bookingId,
+              users: {
+                name: slot.slots[0].booking[0].users.name,
+                registerNumber: slot.slots[0].booking[0].users.registerNumber,
+              },
+            },
+          },
+        };
+      });
+
       return res.status(200).json({
         message: "Success",
-        data: slots,
+        data: correctedFormatSlots,
       });
     } catch (e) {
       console.error(e);
@@ -152,7 +167,7 @@ export default class ViewBookingsController {
         },
       });
       const slotId = deletedSlot.slotId;
-      const slot = await prisma.slots.update({
+      const slots = await prisma.slots.update({
         where: {
           slotId: slotId,
         },
@@ -163,6 +178,7 @@ export default class ViewBookingsController {
       return res.status(200).json({
         message: "Success",
         data: deletedSlot,
+        slot: slots,
       });
     } catch (e) {
       console.error(e);

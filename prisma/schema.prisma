@@ -23,11 +23,9 @@ model users {
   passwordOtp    String?   @db.VarChar(4)
   registerNumber String?   @db.VarChar(20)
   resetPassword  String?   @db.VarChar(150)
-  year           Int?
+  batch          String?   @db.VarChar(15)
   password       String    @db.VarChar(255)
   booking        booking[]
-
-  @@unique([email])
 }
 
 model booking {
@@ -42,6 +40,7 @@ model sections {
   sectionId   Int     @id @default(autoincrement())
   sectionName String  @db.VarChar(100)
   price       Int
+  imageUrl    String? @db.VarChar(255)
   slots       slots[]
 }
 

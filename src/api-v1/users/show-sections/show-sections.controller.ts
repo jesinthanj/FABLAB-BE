@@ -12,6 +12,7 @@ export default class ShowSectionsController {
           sectionId: true,
           sectionName: true,
           price: true,
+          imageUrl: true,
         },
       });
       return res.status(200).json({

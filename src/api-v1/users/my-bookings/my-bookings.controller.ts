@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 export default class MyBookingsController {
   public getBookings = async (req: Request, res: Response): Promise<any> => {
     try {
-      const uid: any = req.query.uid;
+      const uid: any = res.locals.user.uid;
       const slots = await prisma.booking.findMany({
         where: { uid },
         select: {
@@ -50,7 +50,7 @@ export default class MyBookingsController {
         };
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         slots: correctedFormatSlots,
       });
     } catch (e) {
@@ -71,7 +71,7 @@ export default class MyBookingsController {
         },
       });
       const slotId = deletedSlot.slotId;
-      const slot = await prisma.slots.update({
+      const slots = await prisma.slots.update({
         where: {
           slotId: slotId,
         },
@@ -80,8 +80,9 @@ export default class MyBookingsController {
         },
       });
       return res.status(200).json({
-        message: "Sucess",
+        message: "Success",
         data: deletedSlot,
+        slot: slots,
       });
     } catch (e) {
       console.error(e);

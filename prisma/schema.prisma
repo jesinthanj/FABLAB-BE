@@ -18,13 +18,13 @@ model users {
   designation    String?   @db.VarChar(50)
   email          String    @db.VarChar(100)
   isInternal     Boolean?  @default(false)
-  isAdmin        Boolean?  @default(false)
   name           String?   @db.VarChar(50)
-  passwordOtp    String?   @db.VarChar(4)
   registerNumber String?   @db.VarChar(20)
   resetPassword  String?   @db.VarChar(150)
-  batch          String?   @db.VarChar(15)
   password       String    @db.VarChar(255)
+  isAdmin        Boolean?  @default(false)
+  passwordOtp    String?   @db.VarChar(4)
+  batch          String?   @db.VarChar(15)
   booking        booking[]
 }
 
@@ -37,10 +37,14 @@ model booking {
 }
 
 model sections {
-  sectionId   Int     @id @default(autoincrement())
-  sectionName String  @db.VarChar(100)
+  sectionId   Int       @id @default(autoincrement())
+  sectionName String    @db.VarChar(100)
   price       Int
-  imageUrl    String? @db.VarChar(255)
+  imageUrl    String?   @db.VarChar(255)
+  openingTime DateTime? @db.Timestamptz(6)
+  closingTime DateTime? @db.Timestamptz(6)
+  isAvailable Boolean   @default(true)
+  quantity    Int?
   slots       slots[]
 }
 

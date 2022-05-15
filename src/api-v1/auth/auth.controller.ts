@@ -81,24 +81,27 @@ export const register = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export const verifyUser = async (req: Request, res: Response): Promise<void> => {
-    const { email, otp } = req.body
-    if (otp) {
-        try {
-            sendMail(email, `Your OTP is ${otp}`)
-        } catch (err) {
-            res.json({
-                status: false,
-                message: "Error while comparing password"
-            })
-        }
-    } else {
-        res.json({
-            status: false,
-            message: "Please provide all the required fields"
-        })
+export const verifyUser = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { email, otp } = req.body;
+  if (otp) {
+    try {
+      sendMail(email, `Your OTP is ${otp}`);
+    } catch (err) {
+      res.json({
+        status: false,
+        message: "Error while comparing password",
+      });
     }
-}
+  } else {
+    res.json({
+      status: false,
+      message: "Please provide all the required fields",
+    });
+  }
+};
 
 export const login = async (req: Request, res: Response): Promise<void> => {
   const { email, password } = req.body;
@@ -169,43 +172,25 @@ export const checkUser = async (
 };
 
 export const sendOtp = async (req: Request, res: Response): Promise<void> => {
-    const { email } = req.body
-    if (email) {
-        const user = await prisma.users.findFirst({
-            where: {
-                email
-            }
-        })
-        if (user) {
-            try {
-                const otp = generateOTP()
-                await prisma.users.update({
-                    where: {
-                        email
-                    },
-                    data: {
-                        passwordOtp: otp,
-                    }
-                })
-                sendMail(email, `Your OTP is ${otp}`)
-                res.json({
-                    status: true,
-                    message: "OTP sent successfully"
-                })
-            }
-            catch (err) {
-                res.json({
-                    status: false,
-                    message: "Error while sending OTP"
-                })
-            }
-        } else {
-            res.json({
-                status: false,
-                message: "User not found"
-            })
-        }
-    } else {
+  const { email } = req.body;
+  if (email) {
+    const user = await prisma.users.findFirst({
+      where: {
+        email,
+      },
+    });
+    if (user) {
+      try {
+        const otp = generateOTP();
+        await prisma.users.updateMany({
+          where: {
+            email,
+          },
+          data: {
+            passwordOtp: otp,
+          },
+        });
+        sendMail(email, `Your OTP is ${otp}`);
         res.json({
           status: true,
           message: "OTP sent successfully",
@@ -225,7 +210,7 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
   } else {
     res.json({
       status: false,
-      message: "Please provide all the required fields",
+      message: "kindly provide email",
     });
   }
 };

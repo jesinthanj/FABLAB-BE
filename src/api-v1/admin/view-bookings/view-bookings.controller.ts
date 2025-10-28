@@ -1,7 +1,7 @@
 //import * as bcrypt from 'bcrypt';
 import { Request, Response } from "express";
 import { PrismaClient, Prisma } from "@prisma/client";
-import * as moment from "moment";
+import moment from "moment"
 
 const prisma = new PrismaClient();
 

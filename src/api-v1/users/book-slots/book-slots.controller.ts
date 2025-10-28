@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
-import * as moment from "moment";
+import moment from "moment"
 
 const prisma = new PrismaClient();
 
@@ -32,7 +32,7 @@ export default class SlotsController {
         message: "Success",
         slots: correctedTimings,
       });
-    } catch (e) {
+    } catch (e : any) {
       console.error(e);
       res.status(500).send({
         success: false,

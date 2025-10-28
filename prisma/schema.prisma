@@ -4,7 +4,8 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model users {
@@ -31,9 +32,9 @@ model users {
 model booking {
   bookingId Int    @id @default(autoincrement())
   slotId    Int
-  uid       String @db.VarChar(100)
-  slots     slots  @relation(fields: [slotId], references: [slotId], onDelete: NoAction, onUpdate: NoAction, map: "FK_slotId")
-  users     users  @relation(fields: [uid], references: [uid], onDelete: NoAction, onUpdate: NoAction, map: "FK_uid")
+  uid       String @db.VarChar(255) // was 100
+  slots     slots  @relation(fields: [slotId], references: [slotId], map: "FK_slotId")
+  users     users  @relation(fields: [uid], references: [uid], map: "FK_uid")
 }
 
 model sections {

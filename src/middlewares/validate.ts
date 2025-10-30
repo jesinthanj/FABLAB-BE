@@ -1,10 +1,14 @@
 import { Request, Response, NextFunction } from "express"
 import { verify } from "jsonwebtoken"
+import * as dotenv from "dotenv";
+dotenv.config();
+
+let jwtSecret = process.env.JWT_AUTH_SECRET;
 
 export const validateUser = async (req: Request, res: Response, next: NextFunction) => {
     let token = req.headers.authorization?.split(" ")[1]
-    let jwtSecret = process.env.JWT_AUTH_SECRET
-    if (token) {
+
+    if (token && jwtSecret) {
         verify(token, jwtSecret, (err, decoded: any) => {
             if (err) {
                 res.json({
@@ -26,8 +30,8 @@ export const validateUser = async (req: Request, res: Response, next: NextFuncti
 
 export const validateAdmin = async (req: Request, res: Response, next: NextFunction) => {
     let token = req.headers.authorization?.split(" ")[1]
-    let jwtSecret = process.env.JWT_AUTH_SECRET
-    if (token) {
+
+    if (token && jwtSecret) {
         verify(token, jwtSecret, (err, decoded: any) => {
             if (err) {
                 res.json({

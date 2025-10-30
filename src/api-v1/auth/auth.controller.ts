@@ -4,8 +4,17 @@ import { hash, compare } from "bcrypt";
 import { accessToken } from "../../helpers/signJWT";
 import { generateOTP } from "../../helpers/randomOtp";
 import { sendMail } from "../../helpers/sendMail";
+import * as dotenv from "dotenv";
+import { error } from "console";
+dotenv.config();
+
 
 let prisma = new PrismaClient();
+let jwtToken = process.env.JWT_AUTH_SECRET;
+
+if(!jwtToken){
+  throw error;
+}
 
 export const register = async (req: Request, res: Response): Promise<void> => {
   const {
@@ -120,7 +129,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
             email: user.email,
             isAdmin: user.isAdmin,
           };
-          let token = accessToken(payload, process.env.JWT_AUTH_SECRET);
+          let token = accessToken(payload, jwtToken);
           res.json({
             status: true,
             isAdmin: user.isAdmin,
@@ -233,7 +242,7 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
             passwordOtp: true,
           },
         });
-        if (passwordOtp.passwordOtp === otp) {
+        if (passwordOtp?.passwordOtp === otp) {
           res.json({
             status: true,
             message: "OTP verified successfully",

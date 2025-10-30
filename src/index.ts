@@ -6,10 +6,10 @@ import server from "./api";
 import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
-server.listen(process.env.API_PORT || "6000", () => {
+server.listen(process.env.API_PORT, () => {
   console.log(
     `The API server has successfully started. \nListening at ${
-      process.env.APP_BASE_URL || "http://localhost:6000"
+      process.env.APP_BASE_URL
     }`
   );
 });
